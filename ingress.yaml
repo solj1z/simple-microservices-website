@@ -1,0 +1,40 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: website-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: soso-ing-1152333610.us-east-1.elb.amazonaws.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: home-service
+                port:
+                  number: 80
+          - path: /about
+            pathType: Prefix
+            backend:
+              service:
+                name: about-service
+                port:
+                  number: 80 
+          - path: /contact
+            pathType: Prefix
+            backend:
+              service:
+                name: contact-service
+                port:
+                  number: 80
+          - path: /help
+            pathType: Prefix
+            backend:
+              service:
+                name: help-service
+                port:
+                  number: 80    

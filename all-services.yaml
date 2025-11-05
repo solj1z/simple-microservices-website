@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: home-service
+spec:
+  type: ClusterIP
+  selector:
+    app: home-app
+  ports:
+    - port: 80
+      targetPort: 80
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: about-service
+spec:
+  type: ClusterIP
+  selector:
+    app: about-app
+  ports:
+   - port: 80
+     targetPort: 80
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: contact-service
+spec:
+  type: ClusterIP 
+  selector:
+    app: contact-app
+  ports:
+    - port: 80
+      targetPort: 80
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: help-service
+spec:
+  type: ClusterIP
+  selector:
+    app: help-app
+  ports:
+    - port: 80
+      targetPort: 80

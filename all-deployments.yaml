@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: home-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: home-app
+  template:
+    metadata:
+      labels:
+        app: home-app
+    spec:
+      containers:
+        - name: home-container
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: web-home
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: web-home
+          configMap:
+            name: home-html
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: about-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: about-app
+  template:
+    metadata:
+      labels:
+        app: about-app
+    spec:
+      containers:
+        - name: about-container
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: web-about
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: web-about
+          configMap:
+            name: about-html
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contact-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: contact-app
+  template:
+    metadata:
+      labels:
+        app: contact-app
+    spec:
+      containers:
+        - name: contact-container
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: web-contact
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: web-contact
+          configMap:
+            name: contact-html
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: help-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: help-app
+  template:
+    metadata:
+      labels:
+        app: help-app
+    spec:
+      containers:
+        - name: help-container
+          image: nginx:alpine
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: web-help
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: web-help
+          configMap:
+            name: help-html

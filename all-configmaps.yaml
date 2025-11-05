@@ -1,0 +1,124 @@
+# Home page configmap:
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: home-html
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <title>Home Page</title>
+      <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        a { margin: 0 10px; }
+      </style>
+    </head>
+    <body>
+      <h1>Welcome to the Home Page</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/help">Help</a>
+      </nav>
+      <p>Hello I'm Soulayman, a passionate learner exploring modern cloud technologies and microservices architectures.This site demonstrates my professional skills using Kubernetes and Nginx microservices.</p>
+    </body>
+    </html>
+
+---
+
+# About page configmap:
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: about-html
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <title>About Page</title>
+      <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        a { margin: 0 10px; }
+      </style>
+    </head>
+    <body>
+      <h1>About Us</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/help">Help</a>
+      </nav>
+      <p>This project is a demonstration of a microservices-based website deployed on Kubernetes using Nginx as the web server and Ingress for path-based routing.</p>
+    </body>
+    </html>
+
+---
+
+# Contact page configmap:
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: contact-html
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <title>Contact Page</title>
+      <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        a { margin: 0 10px; }
+      </style>
+    </head>
+    <body>
+      <h1>Contact Us</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/help">Help</a>
+      </nav>
+      <p>Email: solaijazbus@gmail.com</p>
+    </body>
+    </html>
+
+# Help page configmap:
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: help-html
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <title>Help Page</title>
+      <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        a { margin: 0 10px; }
+      </style>
+    </head>
+    <body>
+      <h1>Help & Support</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/help">Help</a>
+      </nav>
+      <p>This page exists just for fun while testing the project’s routing.</p>
+    </body>
+    </html>
+
